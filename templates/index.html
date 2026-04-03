@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Song Splitter – Upload</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>🎵 Song Splitter</h1>
+      <p class="tagline">Split any song into its individual instrument stems, detect tempo &amp; key, and generate tablature.</p>
+    </div>
+  </header>
+
+  <main class="container">
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <section class="card upload-card">
+      <h2>Upload a Song</h2>
+      <p>Supported formats: <strong>WAV, MP3, FLAC, OGG, AIFF, M4A</strong> &nbsp;|&nbsp; Max size: <strong>200 MB</strong></p>
+
+      <form id="upload-form" action="/upload" method="post" enctype="multipart/form-data">
+        <div class="drop-zone" id="drop-zone">
+          <span class="drop-zone__prompt">Drag &amp; drop your audio file here, or <label for="file-input" class="browse-link">browse</label></span>
+          <input type="file" id="file-input" name="file" accept=".wav,.mp3,.flac,.ogg,.aiff,.m4a" hidden />
+          <p class="drop-zone__file-name" id="file-name"></p>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="submit-btn" disabled>
+          ▶ Analyse Song
+        </button>
+      </form>
+    </section>
+
+    <section class="card features-card">
+      <h2>What you get</h2>
+      <div class="features-grid">
+        <div class="feature">
+          <span class="feature-icon">🥁</span>
+          <h3>Stem Separation</h3>
+          <p>Split into drums, bass, guitar, piano, vocals, and more using the state-of-the-art Demucs neural network.</p>
+        </div>
+        <div class="feature">
+          <span class="feature-icon">🎸</span>
+          <h3>Tablature</h3>
+          <p>Automatic ASCII guitar &amp; bass tab generated from detected MIDI notes via Spotify's basic-pitch model.</p>
+        </div>
+        <div class="feature">
+          <span class="feature-icon">🎼</span>
+          <h3>Tempo &amp; Key</h3>
+          <p>Per-stem BPM and musical key detection so you can understand each part independently.</p>
+        </div>
+        <div class="feature">
+          <span class="feature-icon">💾</span>
+          <h3>Download Stems</h3>
+          <p>Download each separated stem as a WAV file for use in your DAW or further processing.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Powered by <a href="https://github.com/facebookresearch/demucs" target="_blank">Demucs</a>,
+         <a href="https://github.com/spotify/basic-pitch" target="_blank">basic-pitch</a>, and
+         <a href="https://librosa.org" target="_blank">librosa</a>.</p>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
