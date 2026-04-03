@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Song Splitter – Results</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>🎵 Song Splitter</h1>
+      <a href="/" class="btn btn-outline">← New Analysis</a>
+    </div>
+  </header>
+
+  <main class="container" id="results-root">
+
+    <!-- Processing spinner -->
+    <div id="processing-view" class="card text-center" style="display:none;">
+      <div class="spinner"></div>
+      <h2 id="processing-status">Processing your song…</h2>
+      <p>This may take a few minutes depending on the length of the track and your hardware.</p>
+      <div class="progress-bar-container">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+    </div>
+
+    <!-- Error view -->
+    <div id="error-view" class="card alert alert-danger" style="display:none;">
+      <h2>⚠ Processing Error</h2>
+      <p id="error-message"></p>
+      <a href="/" class="btn btn-primary">Try Again</a>
+    </div>
+
+    <!-- Results view -->
+    <div id="results-view" style="display:none;">
+      <h2>Analysis Results</h2>
+      <div id="stems-container"></div>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Powered by <a href="https://github.com/facebookresearch/demucs" target="_blank">Demucs</a>,
+         <a href="https://github.com/spotify/basic-pitch" target="_blank">basic-pitch</a>, and
+         <a href="https://librosa.org" target="_blank">librosa</a>.</p>
+    </div>
+  </footer>
+
+  <!-- Stem card template (cloned in JS) -->
+  <template id="stem-card-template">
+    <section class="card stem-card">
+      <div class="stem-header">
+        <span class="stem-icon"></span>
+        <h3 class="stem-name"></h3>
+        <span class="stem-badge"></span>
+      </div>
+      <div class="stem-meta">
+        <div class="meta-item">
+          <span class="meta-label">Tempo</span>
+          <span class="meta-value tempo-value"></span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Key</span>
+          <span class="meta-value key-value"></span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Notes detected</span>
+          <span class="meta-value notes-count"></span>
+        </div>
+      </div>
+      <div class="tab-section" style="display:none;">
+        <h4>Tablature</h4>
+        <pre class="tab-pre"></pre>
+      </div>
+      <div class="stem-actions">
+        <a class="btn btn-outline download-btn" href="#">⬇ Download WAV</a>
+      </div>
+    </section>
+  </template>
+
+  <script>
+    const JOB_ID = {{ job_id|tojson }};
+    const INITIAL_STATUS = {{ job.status|tojson }};
+  </script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
